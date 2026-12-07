@@ -1,0 +1,62 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local databases
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.*.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.backup
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local backup scripts
+*.backup.ps1
+
+# Experimental generator snapshots
+codegen/generated/Organization.*/
+*.backup.txt
+
+# Experimental generator snapshots
+codegen/generated/Organization.*/
+*.backup.txt

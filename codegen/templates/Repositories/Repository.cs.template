@@ -1,0 +1,46 @@
+using {{INTERFACE_NAMESPACE}};
+using {{DOMAIN_NAMESPACE}};
+using {{DBCONTEXT_NAMESPACE}};
+using Microsoft.EntityFrameworkCore;
+
+namespace {{REPOSITORY_NAMESPACE}};
+
+public class {{ENTITY}}Repository({{DBCONTEXT}} context)
+    : I{{ENTITY}}Repository
+{
+    public async Task<{{ENTITY}}?> GetByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken = default)
+    {
+        return await context.{{DBSET}}
+            .FirstOrDefaultAsync(
+                entity => entity.Id == id,
+                cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<{{ENTITY}}> GetAllAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await context.{{DBSET}}
+            .AsNoTracking()
+            {{ACTIVE_FILTER}}
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task AddAsync(
+        {{ENTITY}} entity,
+        CancellationToken cancellationToken = default)
+    {
+        await context.{{DBSET}}.AddAsync(entity, cancellationToken);
+        await context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task UpdateAsync(
+        {{ENTITY}} entity,
+        CancellationToken cancellationToken = default)
+    {
+        context.{{DBSET}}.Update(entity);
+        await context.SaveChangesAsync(cancellationToken);
+    }
+}
+

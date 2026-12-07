@@ -1,0 +1,12 @@
+﻿using FluentValidation;
+using {{DTO_NAMESPACE}};
+
+namespace {{VALIDATOR_NAMESPACE}};
+
+public class {{VALIDATOR_NAME}} : AbstractValidator<{{REQUEST_NAME}}>
+{
+    public {{VALIDATOR_NAME}}()
+    {
+{{VALIDATION_RULES}}
+    }
+}

@@ -1,0 +1,18 @@
+﻿using {{DOMAIN_NAMESPACE}};
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace {{CONFIGURATION_NAMESPACE}};
+
+public class {{ENTITY}}Configuration
+    : IEntityTypeConfiguration<{{ENTITY}}>
+{
+    public void Configure(EntityTypeBuilder<{{ENTITY}}> builder)
+    {
+        builder.ToTable("{{TABLE_NAME}}");
+
+        builder.HasKey(entity => entity.Id);
+
+{{PROPERTY_CONFIGURATIONS}}
+    }
+}

@@ -1,0 +1,21 @@
+﻿using {{DOMAIN_NAMESPACE}};
+
+namespace {{INTERFACE_NAMESPACE}};
+
+public interface I{{ENTITY}}Repository
+{
+    Task<{{ENTITY}}?> GetByIdAsync(
+        Guid id,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<{{ENTITY}}> GetAllAsync(
+        CancellationToken cancellationToken = default);
+
+    Task AddAsync(
+        {{ENTITY}} entity,
+        CancellationToken cancellationToken = default);
+
+    Task UpdateAsync(
+        {{ENTITY}} entity,
+        CancellationToken cancellationToken = default);
+}
