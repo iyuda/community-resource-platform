@@ -23,13 +23,15 @@
     </section>
   } @else {
     <header class="page-heading">
-      <p class="eyebrow">{{ isEditMode ? 'UPDATE LISTING' : 'COMMUNITY DIRECTORY' }}</p>
-      <h1>{{ isEditMode ? 'Edit resource' : 'Add a resource' }}</h1>
-      <p class="page-heading__description">
-        {{ isEditMode
-          ? 'Keep this resource listing accurate and up to date.'
-          : 'Share a useful local service with your community.' }}
-      </p>
+      <div>
+        <p class="eyebrow">{{ isEditMode ? 'UPDATE LISTING' : 'COMMUNITY DIRECTORY' }}</p>
+        <h1>{{ isEditMode ? 'Edit resource' : 'Add a resource' }}</h1>
+        <p class="page-heading__description">
+          {{ isEditMode
+            ? 'Keep this resource listing accurate and up to date.'
+            : 'Share a useful local service with your community.' }}
+        </p>
+      </div>
     </header>
 
     @if (formError) {
