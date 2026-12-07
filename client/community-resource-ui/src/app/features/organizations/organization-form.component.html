@@ -1,0 +1,232 @@
+<section class="page">
+  @if (isLoading) {
+    <div class="feedback" role="status" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p>Loading organization…</p>
+    </div>
+  } @else if (notFound) {
+    <section class="message-panel" aria-labelledby="organization-form-not-found">
+      <p class="eyebrow">ORGANIZATION UNAVAILABLE</p>
+      <h1 id="organization-form-not-found">We couldn’t find this organization</h1>
+      <p role="alert">{{ formError }}</p>
+      <button class="button button--secondary" type="button" (click)="cancel()">
+        Back to organizations
+      </button>
+    </section>
+  } @else if (loadFailed) {
+    <section class="message-panel" aria-labelledby="organization-load-error">
+      <p class="eyebrow">SOMETHING WENT WRONG</p>
+      <h1 id="organization-load-error">Organization details couldn’t be loaded</h1>
+      <p role="alert">{{ formError }}</p>
+      <div class="form-actions">
+        <button class="button" type="button" (click)="retryLoad()">Try again</button>
+        <button class="button button--secondary" type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </section>
+  } @else {
+    <header class="page-heading">
+      <p class="eyebrow">{{ isEditMode ? 'UPDATE PROFILE' : 'COMMUNITY DIRECTORY' }}</p>
+      <h1>{{ isEditMode ? 'Edit organization' : 'Add an organization' }}</h1>
+      <p class="page-heading__description">
+        {{ isEditMode
+          ? 'Keep this organization’s information accurate and up to date.'
+          : 'Share the details people need to learn about this organization.' }}
+      </p>
+    </header>
+
+    @if (formError) {
+      <div class="feedback feedback--error" role="alert">{{ formError }}</div>
+    }
+
+    <form class="form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <p class="form-required-note"><span aria-hidden="true">*</span> Required fields</p>
+      <section class="form-section" aria-labelledby="basic-information-heading">
+        <h2 id="basic-information-heading">Organization overview</h2>
+        <p class="form-section__description">
+          Share the name and a clear description so neighbors know what this organization does.
+        </p>
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label for="organization-name">Organization name <span aria-hidden="true">*</span></label>
+            <input
+              id="organization-name"
+              type="text"
+              formControlName="name"
+              maxlength="200"
+              autocomplete="organization"
+              required
+              [attr.aria-invalid]="fieldErrors('name').length > 0"
+              [attr.aria-describedby]="fieldErrors('name').length > 0 ? 'organization-name-errors' : null"
+            />
+            @if (fieldErrors('name').length > 0) {
+              <div class="field-errors" id="organization-name-errors">
+                @for (message of fieldErrors('name'); track $index) {
+                  <p>{{ message }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="organization-description">Description <span aria-hidden="true">*</span></label>
+            <textarea
+              id="organization-description"
+              rows="5"
+              formControlName="description"
+              maxlength="2000"
+              required
+              [attr.aria-invalid]="fieldErrors('description').length > 0"
+              [attr.aria-describedby]="fieldErrors('description').length > 0 ? 'organization-description-errors' : null"
+            ></textarea>
+            @if (fieldErrors('description').length > 0) {
+              <div class="field-errors" id="organization-description-errors">
+                @for (message of fieldErrors('description'); track $index) {
+                  <p>{{ message }}</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
+      @if (isEditMode) {
+        <section class="form-section" aria-labelledby="contact-information-heading">
+          <h2 id="contact-information-heading">Contact and location</h2>
+          <p class="form-section__description">
+            Add the best public contact details and location for people seeking support.
+          </p>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="organization-website">Website</label>
+              <input
+                id="organization-website"
+                type="text"
+                formControlName="websiteUrl"
+                maxlength="500"
+                autocomplete="url"
+                [attr.aria-invalid]="fieldErrors('websiteUrl').length > 0"
+                [attr.aria-describedby]="fieldErrors('websiteUrl').length > 0 ? 'organization-website-errors' : null"
+              />
+              @if (fieldErrors('websiteUrl').length > 0) {
+                <div class="field-errors" id="organization-website-errors">
+                  @for (message of fieldErrors('websiteUrl'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="organization-phone">Phone number</label>
+              <input
+                id="organization-phone"
+                type="tel"
+                formControlName="phoneNumber"
+                maxlength="30"
+                autocomplete="tel"
+                [attr.aria-invalid]="fieldErrors('phoneNumber').length > 0"
+                [attr.aria-describedby]="fieldErrors('phoneNumber').length > 0 ? 'organization-phone-errors' : null"
+              />
+              @if (fieldErrors('phoneNumber').length > 0) {
+                <div class="field-errors" id="organization-phone-errors">
+                  @for (message of fieldErrors('phoneNumber'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="organization-address">Street address</label>
+              <input
+                id="organization-address"
+                type="text"
+                formControlName="address"
+                maxlength="300"
+                autocomplete="street-address"
+                [attr.aria-invalid]="fieldErrors('address').length > 0"
+                [attr.aria-describedby]="fieldErrors('address').length > 0 ? 'organization-address-errors' : null"
+              />
+              @if (fieldErrors('address').length > 0) {
+                <div class="field-errors" id="organization-address-errors">
+                  @for (message of fieldErrors('address'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="organization-city">City</label>
+              <input
+                id="organization-city"
+                type="text"
+                formControlName="city"
+                maxlength="100"
+                autocomplete="address-level2"
+                [attr.aria-invalid]="fieldErrors('city').length > 0"
+                [attr.aria-describedby]="fieldErrors('city').length > 0 ? 'organization-city-errors' : null"
+              />
+              @if (fieldErrors('city').length > 0) {
+                <div class="field-errors" id="organization-city-errors">
+                  @for (message of fieldErrors('city'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="organization-state">State / province</label>
+              <input
+                id="organization-state"
+                type="text"
+                formControlName="state"
+                maxlength="100"
+                autocomplete="address-level1"
+                [attr.aria-invalid]="fieldErrors('state').length > 0"
+                [attr.aria-describedby]="fieldErrors('state').length > 0 ? 'organization-state-errors' : null"
+              />
+              @if (fieldErrors('state').length > 0) {
+                <div class="field-errors" id="organization-state-errors">
+                  @for (message of fieldErrors('state'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="organization-postal-code">Postal code</label>
+              <input
+                id="organization-postal-code"
+                type="text"
+                formControlName="postalCode"
+                maxlength="20"
+                autocomplete="postal-code"
+                [attr.aria-invalid]="fieldErrors('postalCode').length > 0"
+                [attr.aria-describedby]="fieldErrors('postalCode').length > 0 ? 'organization-postal-code-errors' : null"
+              />
+              @if (fieldErrors('postalCode').length > 0) {
+                <div class="field-errors" id="organization-postal-code-errors">
+                  @for (message of fieldErrors('postalCode'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      }
+
+      <div class="form-actions">
+        <button class="button button--secondary" type="button" [disabled]="isSubmitting" (click)="cancel()">
+          Cancel
+        </button>
+        <button class="button" type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving…' : isEditMode ? 'Save changes' : 'Create organization' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>

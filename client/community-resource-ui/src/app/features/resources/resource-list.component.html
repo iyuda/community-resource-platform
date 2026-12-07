@@ -1,0 +1,175 @@
+<section class="page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">BROOKLYN, NY <span aria-hidden="true">·</span> COMMUNITY DIRECTORY</p>
+      <h1>Find support near you</h1>
+      <p class="page-heading__description">
+        Explore food, housing, health, education, and other services from organizations serving Brooklyn.
+      </p>
+    </div>
+    <a class="button page-heading__action" routerLink="/resources/new">Share a resource</a>
+  </header>
+
+  <form class="filter-panel" [formGroup]="filterForm" (ngSubmit)="applyFilters()">
+    <div class="filter-panel__heading">
+      <div>
+        <p class="filter-panel__eyebrow">DIRECTORY SEARCH</p>
+        <h2>What kind of support are you looking for?</h2>
+      </div>
+      <p>Search by service, then narrow your results by category or location.</p>
+    </div>
+    <div class="filter-grid">
+      <div class="filter-field filter-field--search">
+        <label for="resource-search-term">Service or keyword</label>
+        <input
+          id="resource-search-term"
+          type="search"
+          formControlName="searchTerm"
+          placeholder="Try “food pantry” or “legal aid”"
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-field">
+        <label for="resource-category-filter">Category</label>
+        <select id="resource-category-filter" formControlName="category">
+          <option value="">All categories</option>
+          @for (category of categoryOptions; track category.name) {
+            <option [value]="category.name">{{ categoryLabel(category.name) }}</option>
+          }
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="resource-city-filter">City</label>
+        <input
+          id="resource-city-filter"
+          type="text"
+          formControlName="city"
+          placeholder="Any city"
+          autocomplete="address-level2"
+        />
+      </div>
+      <div class="filter-field">
+        <label for="resource-state-filter">State</label>
+        <input
+          id="resource-state-filter"
+          type="text"
+          formControlName="state"
+          placeholder="Any state"
+          autocomplete="address-level1"
+        />
+      </div>
+      <button class="button filter-submit" type="submit">Search directory</button>
+    </div>
+  </form>
+
+  @if (organizationError) {
+    <p class="lookup-message" role="status">{{ organizationError }} Organization names may be unavailable.</p>
+  }
+  @if (statusMessage) {
+    <p class="status-message" role="status">{{ statusMessage }}</p>
+  }
+
+  @if (isLoading) {
+    <div class="feedback" role="status" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p>Searching resources…</p>
+    </div>
+  } @else if (errorMessage) {
+    <div class="feedback feedback--error" role="alert">
+      <p>{{ errorMessage }}</p>
+      <button class="button button--secondary" type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (pageResult && pageResult.items.length === 0) {
+    <section class="empty-state" aria-labelledby="empty-resources-title">
+      <div class="empty-state__mark" aria-hidden="true">⌕</div>
+      <h2 id="empty-resources-title">No resources found</h2>
+      <p>Try changing your search or clearing one or more filters.</p>
+    </section>
+  } @else if (pageResult) {
+    <div class="results-heading">
+      <p>
+        Showing <strong>{{ firstItemNumber }}–{{ lastItemNumber }}</strong>
+        of <strong>{{ pageResult.totalCount }}</strong> resources
+      </p>
+      <span>Page {{ pageResult.page }} of {{ pageResult.totalPages }}</span>
+    </div>
+
+    <div class="resource-grid">
+      @for (resource of pageResult.items; track resource.id) {
+        <article class="resource-card">
+          <div class="resource-card__topline">
+            <span class="category-badge">{{ categoryLabel(resource.category) }}</span>
+            <span
+              class="status-badge"
+              [class.status-badge--active]="resource.isActive"
+              [class.status-badge--inactive]="!resource.isActive"
+            >
+              {{ resource.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+          <h2 class="resource-card__title">{{ resource.name }}</h2>
+          <p class="resource-card__organization">
+            <span>Provided by</span>
+            <strong>{{ organizationName(resource.organizationId) }}</strong>
+          </p>
+          <p class="resource-card__description">{{ resource.description }}</p>
+          <dl class="resource-meta">
+            <div>
+              <dt>Location</dt>
+              <dd>{{ locationLabel(resource) }}</dd>
+            </div>
+          </dl>
+          <div class="resource-card__actions" [attr.aria-label]="'Actions for ' + resource.name">
+            <a
+              class="button resource-card__view"
+              [routerLink]="['/resources', resource.id]"
+              [attr.aria-label]="'View ' + resource.name"
+            >
+              View details
+            </a>
+            <a
+              class="button button--secondary"
+              [routerLink]="['/resources', resource.id, 'edit']"
+              [attr.aria-label]="'Edit ' + resource.name"
+            >
+              Edit
+            </a>
+            @if (resource.isActive) {
+              <button
+                class="button button--quiet"
+                type="button"
+                [disabled]="isDeactivatingId !== null"
+                (click)="deactivate(resource)"
+                [attr.aria-label]="'Deactivate ' + resource.name"
+              >
+                {{ isDeactivatingId === resource.id ? 'Deactivating…' : 'Deactivate' }}
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (pageResult.totalPages > 1) {
+      <nav class="pagination" aria-label="Resource search results pages">
+        <button
+          class="button button--secondary"
+          type="button"
+          [disabled]="isLoading || pageResult.page <= 1"
+          (click)="goToPage(pageResult.page - 1)"
+        >
+          Previous
+        </button>
+        <span aria-live="polite">Page {{ pageResult.page }} of {{ pageResult.totalPages }}</span>
+        <button
+          class="button button--secondary"
+          type="button"
+          [disabled]="isLoading || pageResult.page >= pageResult.totalPages"
+          (click)="goToPage(pageResult.page + 1)"
+        >
+          Next
+        </button>
+      </nav>
+    }
+  }
+</section>

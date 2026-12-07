@@ -1,0 +1,95 @@
+<section class="page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">BROOKLYN, NY <span aria-hidden="true">·</span> LOCAL ORGANIZATIONS</p>
+      <h1>Meet your local support network</h1>
+      <p class="page-heading__description">
+        Get to know the community organizations helping neighbors find practical support and services.
+      </p>
+    </div>
+    <a class="button page-heading__action" routerLink="/organizations/new">Share an organization</a>
+  </header>
+
+  @if (statusMessage) {
+    <p class="status-message" role="status">{{ statusMessage }}</p>
+  }
+
+  @if (errorMessage) {
+    <div class="feedback feedback--error" role="alert">
+      <p>{{ errorMessage }}</p>
+      @if (!isLoading) {
+        <button class="button button--secondary" type="button" (click)="loadOrganizations()">
+          Try again
+        </button>
+      }
+    </div>
+  }
+
+  @if (isLoading) {
+    <div class="feedback" role="status" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p>Loading organizations…</p>
+    </div>
+  } @else if (!errorMessage && organizations.length === 0) {
+    <section class="empty-state" aria-labelledby="empty-organizations-title">
+      <div class="empty-state__mark" aria-hidden="true">+</div>
+      <h2 id="empty-organizations-title">No organizations yet</h2>
+      <p>Add an organization to begin building your community directory.</p>
+      <a class="button" routerLink="/organizations/new">Add an organization</a>
+    </section>
+  } @else if (!errorMessage) {
+    <div class="organization-grid">
+      @for (organization of organizations; track organization.id) {
+        <article class="organization-card">
+          <div class="organization-card__top">
+            <h2>{{ organization.name }}</h2>
+            <span
+              class="status-badge"
+              [class.status-badge--active]="organization.isActive"
+              [class.status-badge--inactive]="!organization.isActive"
+            >
+              {{ organization.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+
+          <p class="organization-card__description">{{ organization.description }}</p>
+          <p class="organization-card__location">
+            <span class="detail-label">Based in</span>
+            {{ locationLabel(organization) }}
+          </p>
+
+          <div
+            class="organization-card__actions"
+            [attr.aria-label]="'Actions for ' + organization.name"
+          >
+            <a
+              class="button organization-card__view"
+              [routerLink]="['/organizations', organization.id]"
+              [attr.aria-label]="'View ' + organization.name"
+            >
+              View profile
+            </a>
+            <a
+              class="button button--secondary"
+              [routerLink]="['/organizations', organization.id, 'edit']"
+              [attr.aria-label]="'Edit ' + organization.name"
+            >
+              Edit
+            </a>
+            @if (organization.isActive) {
+              <button
+                class="button button--quiet"
+                type="button"
+                [disabled]="isDeactivatingId !== null"
+                (click)="deactivate(organization)"
+                [attr.aria-label]="'Deactivate ' + organization.name"
+              >
+                {{ isDeactivatingId === organization.id ? 'Deactivating…' : 'Deactivate' }}
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

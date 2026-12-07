@@ -1,0 +1,306 @@
+<section class="page">
+  @if (isLoadingResource) {
+    <div class="feedback" role="status" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p>Loading resource…</p>
+    </div>
+  } @else if (notFound) {
+    <section class="message-panel" aria-labelledby="resource-form-not-found">
+      <p class="eyebrow">RESOURCE UNAVAILABLE</p>
+      <h1 id="resource-form-not-found">We couldn’t find this resource</h1>
+      <p role="alert">{{ formError }}</p>
+      <button class="button button--secondary" type="button" (click)="cancel()">Back to resources</button>
+    </section>
+  } @else if (loadFailed) {
+    <section class="message-panel" aria-labelledby="resource-load-error">
+      <p class="eyebrow">SOMETHING WENT WRONG</p>
+      <h1 id="resource-load-error">Resource details couldn’t be loaded</h1>
+      <p role="alert">{{ formError }}</p>
+      <div class="form-actions">
+        <button class="button" type="button" (click)="retryLoad()">Try again</button>
+        <button class="button button--secondary" type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </section>
+  } @else {
+    <header class="page-heading">
+      <p class="eyebrow">{{ isEditMode ? 'UPDATE LISTING' : 'COMMUNITY DIRECTORY' }}</p>
+      <h1>{{ isEditMode ? 'Edit resource' : 'Add a resource' }}</h1>
+      <p class="page-heading__description">
+        {{ isEditMode
+          ? 'Keep this resource listing accurate and up to date.'
+          : 'Share a useful local service with your community.' }}
+      </p>
+    </header>
+
+    @if (formError) {
+      <div class="feedback feedback--error" role="alert">{{ formError }}</div>
+    }
+    @if (organizationError) {
+      <div class="feedback feedback--warning" role="alert">
+        {{ organizationError }}
+        @if (!isEditMode) {
+          <button
+            class="button button--secondary"
+            type="button"
+            [disabled]="isLoadingOrganizations"
+            (click)="retryOrganizations()"
+          >
+            Try again
+          </button>
+        }
+      </div>
+    }
+
+    <form class="form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <p class="form-required-note"><span aria-hidden="true">*</span> Required fields</p>
+      <section class="form-section" aria-labelledby="resource-basic-heading">
+        <h2 id="resource-basic-heading">Resource information</h2>
+        <p class="form-section__description">
+          Describe the service and connect it to the organization that provides it.
+        </p>
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label for="resource-name">Resource name <span aria-hidden="true">*</span></label>
+            <input
+              id="resource-name"
+              type="text"
+              formControlName="name"
+              maxlength="200"
+              required
+              [attr.aria-invalid]="fieldErrors('name').length > 0"
+              [attr.aria-describedby]="fieldErrors('name').length > 0 ? 'resource-name-errors' : null"
+            />
+            @if (fieldErrors('name').length > 0) {
+              <div class="field-errors" id="resource-name-errors">
+                @for (message of fieldErrors('name'); track $index) {
+                  <p>{{ message }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="resource-description">Description <span aria-hidden="true">*</span></label>
+            <textarea
+              id="resource-description"
+              rows="5"
+              formControlName="description"
+              maxlength="2000"
+              required
+              [attr.aria-invalid]="fieldErrors('description').length > 0"
+              [attr.aria-describedby]="fieldErrors('description').length > 0 ? 'resource-description-errors' : null"
+            ></textarea>
+            @if (fieldErrors('description').length > 0) {
+              <div class="field-errors" id="resource-description-errors">
+                @for (message of fieldErrors('description'); track $index) {
+                  <p>{{ message }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="resource-category">Category <span aria-hidden="true">*</span></label>
+            <select
+              id="resource-category"
+              formControlName="category"
+              required
+              [attr.aria-invalid]="fieldErrors('category').length > 0"
+              [attr.aria-describedby]="fieldErrors('category').length > 0 ? 'resource-category-errors' : null"
+            >
+              <option [ngValue]="null">Choose a category</option>
+              @for (category of categoryOptions; track category.name) {
+                <option [ngValue]="category.value">
+                  {{ category.name === 'LegalAid' ? 'Legal aid' : category.name }}
+                </option>
+              }
+            </select>
+            @if (fieldErrors('category').length > 0) {
+              <div class="field-errors" id="resource-category-errors">
+                @for (message of fieldErrors('category'); track $index) {
+                  <p>{{ message }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          @if (!isEditMode) {
+            <div class="form-field">
+              <label for="resource-organization">Organization <span aria-hidden="true">*</span></label>
+              @if (isLoadingOrganizations) {
+                <p class="field-hint" role="status">Loading organizations…</p>
+              }
+              <select
+                id="resource-organization"
+                formControlName="organizationId"
+                required
+                [attr.aria-invalid]="fieldErrors('organizationId').length > 0"
+                [attr.aria-describedby]="fieldErrors('organizationId').length > 0 ? 'resource-organization-errors' : null"
+              >
+                <option value="">Choose an organization</option>
+                @for (organization of organizations; track organization.id) {
+                  <option [value]="organization.id">{{ organization.name }}</option>
+                }
+              </select>
+              @if (fieldErrors('organizationId').length > 0) {
+                <div class="field-errors" id="resource-organization-errors">
+                  @for (message of fieldErrors('organizationId'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+              @if (!isLoadingOrganizations && !organizationError && organizations.length === 0) {
+                <p class="field-hint">An active organization is required to create a resource.</p>
+              }
+            </div>
+          } @else {
+            <div class="readonly-organization">
+              <span class="readonly-organization__label">Organization</span>
+              <strong>{{ organizationName || 'Loading organization…' }}</strong>
+              <span class="field-hint">The organization cannot be changed for an existing resource.</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      @if (isEditMode) {
+        <section class="form-section" aria-labelledby="resource-location-heading">
+          <h2 id="resource-location-heading">Contact and location</h2>
+          <p class="form-section__description">
+            Add public contact details and the service location when they are available.
+          </p>
+          <div class="form-grid">
+            <div class="form-field form-field--full">
+              <label for="resource-address">Street address</label>
+              <input
+                id="resource-address"
+                type="text"
+                formControlName="address"
+                maxlength="300"
+                autocomplete="street-address"
+                [attr.aria-invalid]="fieldErrors('address').length > 0"
+                [attr.aria-describedby]="fieldErrors('address').length > 0 ? 'resource-address-errors' : null"
+              />
+              @if (fieldErrors('address').length > 0) {
+                <div class="field-errors" id="resource-address-errors">
+                  @for (message of fieldErrors('address'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="resource-city">City</label>
+              <input
+                id="resource-city"
+                type="text"
+                formControlName="city"
+                maxlength="100"
+                autocomplete="address-level2"
+                [attr.aria-invalid]="fieldErrors('city').length > 0"
+                [attr.aria-describedby]="fieldErrors('city').length > 0 ? 'resource-city-errors' : null"
+              />
+              @if (fieldErrors('city').length > 0) {
+                <div class="field-errors" id="resource-city-errors">
+                  @for (message of fieldErrors('city'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="resource-state">State / province</label>
+              <input
+                id="resource-state"
+                type="text"
+                formControlName="state"
+                maxlength="100"
+                autocomplete="address-level1"
+                [attr.aria-invalid]="fieldErrors('state').length > 0"
+                [attr.aria-describedby]="fieldErrors('state').length > 0 ? 'resource-state-errors' : null"
+              />
+              @if (fieldErrors('state').length > 0) {
+                <div class="field-errors" id="resource-state-errors">
+                  @for (message of fieldErrors('state'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="resource-postal-code">Postal code</label>
+              <input
+                id="resource-postal-code"
+                type="text"
+                formControlName="postalCode"
+                maxlength="20"
+                autocomplete="postal-code"
+                [attr.aria-invalid]="fieldErrors('postalCode').length > 0"
+                [attr.aria-describedby]="fieldErrors('postalCode').length > 0 ? 'resource-postal-code-errors' : null"
+              />
+              @if (fieldErrors('postalCode').length > 0) {
+                <div class="field-errors" id="resource-postal-code-errors">
+                  @for (message of fieldErrors('postalCode'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="resource-phone">Phone number</label>
+              <input
+                id="resource-phone"
+                type="tel"
+                formControlName="phoneNumber"
+                maxlength="30"
+                autocomplete="tel"
+                [attr.aria-invalid]="fieldErrors('phoneNumber').length > 0"
+                [attr.aria-describedby]="fieldErrors('phoneNumber').length > 0 ? 'resource-phone-errors' : null"
+              />
+              @if (fieldErrors('phoneNumber').length > 0) {
+                <div class="field-errors" id="resource-phone-errors">
+                  @for (message of fieldErrors('phoneNumber'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="resource-website">Website</label>
+              <input
+                id="resource-website"
+                type="text"
+                formControlName="websiteUrl"
+                maxlength="500"
+                autocomplete="url"
+                [attr.aria-invalid]="fieldErrors('websiteUrl').length > 0"
+                [attr.aria-describedby]="fieldErrors('websiteUrl').length > 0 ? 'resource-website-errors' : null"
+              />
+              @if (fieldErrors('websiteUrl').length > 0) {
+                <div class="field-errors" id="resource-website-errors">
+                  @for (message of fieldErrors('websiteUrl'); track $index) {
+                    <p>{{ message }}</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      }
+
+      <div class="form-actions">
+        <button class="button button--secondary" type="button" [disabled]="isSubmitting" (click)="cancel()">
+          Cancel
+        </button>
+        <button class="button" type="submit" [disabled]="isSubmitting || (isEditMode ? false : isLoadingOrganizations)">
+          {{ isSubmitting ? 'Saving…' : isEditMode ? 'Save changes' : 'Create resource' }}
+        </button>
+      </div>
+    </form>
+  }
+</section>
