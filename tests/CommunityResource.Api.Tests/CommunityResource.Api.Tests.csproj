@@ -21,8 +21,8 @@
   </ItemGroup>
 
   <ItemGroup>
-	<ProjectReference Include="..\..\src\CommunityResource.Api\CommunityResource.Api.csproj" />
-	<ProjectReference Include="..\..\src\CommunityResource.Infrastructure\CommunityResource.Infrastructure.csproj" />
+	<ProjectReference Include="..\..\server\CommunityResource.Api\CommunityResource.Api.csproj" />
+	<ProjectReference Include="..\..\server\CommunityResource.Infrastructure\CommunityResource.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -16,7 +16,7 @@ From the repository root in PowerShell:
 ```powershell
 $env:ASPNETCORE_ENVIRONMENT = 'Development'
 $env:DevelopmentDataSeeding__Enabled = 'true'
-dotnet run --project .\src\CommunityResource.Api\CommunityResource.Api.csproj
+dotnet run --project .\server\CommunityResource.Api\CommunityResource.Api.csproj
 ```
 
 The API logs the number of organizations and resources inserted during startup. Stop it with `Ctrl+C` after the log appears if you only intended to seed. The environment variable applies only to that PowerShell process; remove it from a persistent shell with:

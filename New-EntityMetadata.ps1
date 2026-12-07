@@ -6,7 +6,7 @@
 $ErrorActionPreference = "Stop"
 
 $root = $PSScriptRoot
-$entityPath = Join-Path $root "src/CommunityResource.Domain/Entities/$Entity.cs"
+$entityPath = Join-Path $root "server/CommunityResource.Domain/Entities/$Entity.cs"
 $metadataDirectory = Join-Path $root "codegen/entities"
 $metadataPath = Join-Path $metadataDirectory "$Entity.json"
 
@@ -52,7 +52,7 @@ $properties = @(
             'DateTimeOffset', 'byte'
         ) -and $type -notmatch '\.') {
 
-            $typeFile = Get-ChildItem (Join-Path $root "src") `
+            $typeFile = Get-ChildItem (Join-Path $root "server") `
                 -Filter "$type.cs" -Recurse -File |
                 Select-Object -First 1
 
