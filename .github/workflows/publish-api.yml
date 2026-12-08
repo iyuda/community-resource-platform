@@ -1,0 +1,36 @@
+name: Publish API Docker Image
+
+on:
+  push:
+    branches:
+      - feature/backend-foundation
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and publish API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./server/CommunityResource.Api/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/iyuda/community-resource-api:latest
+            ghcr.io/iyuda/community-resource-api:${{ github.sha }}
