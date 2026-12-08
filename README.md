@@ -21,8 +21,10 @@ A web platform that helps people discover community resources and connect with o
 | Validation | FluentValidation |
 | API | ASP.NET Core Minimal APIs |
 | Testing | xUnit |
+| Containers | Docker, Docker Compose |
+| Web Server | Nginx |
 | Source Control | Git and GitHub |
-| CI/CD | GitHub Actions |
+| CI/CD | GitHub Actions (planned) |
 | Cloud | Microsoft Azure (planned) |
 
 ## Architecture
@@ -41,6 +43,7 @@ community-resource-platform/
 ├── tests/
 ├── docs/
 ├── codegen/
+├── docker-compose.yml
 └── CommunityResourcePlatform.slnx
 ```
 
@@ -57,14 +60,26 @@ The Angular application is a standalone frontend located in `client/community-re
 
 It communicates with the backend through HTTP API services.
 
+### Docker Architecture
+
+Docker Compose runs the application as three services:
+
+- **Frontend** – Angular application built and served by Nginx.
+- **API** – ASP.NET Core Web API.
+- **Database** – SQL Server 2022.
+
+Nginx serves the frontend and forwards `/api` requests to the API container. SQL Server data is stored in a persistent Docker volume.
+
 ## Implemented Features
 
 ### Organizations
+
 - Create, view, update, and deactivate organizations.
 - Organization details and contact information.
 - Active organization directory.
 
 ### Resources
+
 - Create, view, update, and deactivate resources.
 - Resource categories and organization associations.
 - Search by keyword.
@@ -72,6 +87,7 @@ It communicates with the backend through HTTP API services.
 - Paginated resource listings.
 
 ### Backend
+
 - Entity Framework Core with SQL Server.
 - Database migrations.
 - FluentValidation request validation.
@@ -79,12 +95,106 @@ It communicates with the backend through HTTP API services.
 - Development-only sample data seeding.
 
 ### Frontend
+
 - Angular resource directory.
 - Organization directory.
 - Resource and organization forms and detail views.
 - Responsive layouts for desktop and mobile.
 
 ## Getting Started
+
+There are two ways to run the application:
+
+1. Docker Compose – Runs the frontend, API, and SQL Server together.
+2. Local development – Runs the API and Angular frontend separately.
+
+## Option 1: Run with Docker Compose
+
+### Prerequisites
+
+- Docker Desktop with the Docker Compose plugin.
+- Git.
+
+### 1. Clone the Repository
+
+```powershell
+git clone https://github.com/iyuda/community-resource-platform.git
+cd community-resource-platform
+```
+
+### 2. Configure the Database Password
+
+Create a `.env` file in the repository root.
+
+Add a SQL Server administrator password:
+
+```dotenv
+MSSQL_SA_PASSWORD=ReplaceWithYourStrongPassword123!
+```
+
+Use a strong password that meets SQL Server password complexity requirements.
+
+The `.env` file contains local credentials and must not be committed to source control.
+
+### 3. Build and Start the Application
+
+From the repository root:
+
+```powershell
+docker compose up -d --build
+```
+
+Docker Compose builds the frontend and API images, starts SQL Server, waits for the database health check, and starts the API and frontend.
+
+The API applies database migrations on startup. Development data seeding is enabled in the Docker Compose configuration.
+
+### 4. Open the Application
+
+| Component | URL |
+|---|---|
+| Angular frontend | http://localhost:4200 |
+| ASP.NET Core API | http://localhost:8080 |
+| API health check | http://localhost:8080/health |
+
+The frontend communicates with the API through the Nginx reverse proxy.
+
+### 5. View Container Status and Logs
+
+Check running containers:
+
+```powershell
+docker compose ps
+```
+
+View application logs:
+
+```powershell
+docker compose logs -f
+```
+
+View API logs only:
+
+```powershell
+docker compose logs api
+```
+
+### 6. Stop the Application
+
+```powershell
+docker compose down
+```
+
+This stops and removes the containers but preserves the SQL Server database volume.
+
+To remove the database volume and its data as well:
+
+```powershell
+docker compose down -v
+```
+
+**Warning:** The second command permanently removes the database data stored in the Docker volume.
+
+## Option 2: Run Locally for Development
 
 ### Prerequisites
 
@@ -190,6 +300,7 @@ The project is developed incrementally using:
 - Feature branches and pull requests.
 - Automated unit and integration tests.
 - Documented architectural decisions.
+- Containerized local development.
 - Continuous integration and deployment as the project evolves.
 
 ## Project Status
@@ -197,6 +308,7 @@ The project is developed incrementally using:
 The initial application foundation is implemented.
 
 Completed:
+
 - Backend architecture and persistence.
 - Organization management.
 - Resource management and search.
@@ -205,12 +317,16 @@ Completed:
 - Responsive UI.
 - Development sample data seeding.
 - Automated tests.
+- Dockerfiles for the API and frontend.
+- Docker Compose configuration for the full application stack.
+- Nginx frontend hosting and API reverse proxy.
 
 Future development:
+
 - Assistance request submission and management.
 - Additional organization workflows.
+- GitHub Actions CI/CD automation.
 - Deployment to Azure.
-- CI/CD automation.
 
 ## License
 

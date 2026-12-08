@@ -1,3 +1,5 @@
+using CommunityResource.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using CommunityResource.Application.DependencyInjection;
 using CommunityResource.Application.Features.Organizations.DTOs;
 using CommunityResource.Application.Features.Organizations.Services;
@@ -22,7 +24,19 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 var app = builder.Build();
+// Apply database migrations when explicitly enabled.
+if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+{
+    await using var scope = app.Services.CreateAsyncScope();
 
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    await dbContext.Database.MigrateAsync();
+
+    app.Logger.LogInformation(
+        "Database migrations applied successfully.");
+}
 if (app.Environment.IsDevelopment() &&
     app.Configuration.GetValue<bool>("DevelopmentDataSeeding:Enabled"))
 {
@@ -44,7 +58,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+if (app.Configuration.GetValue<bool>("HttpsRedirection:Enabled", true))
+{
+    app.UseHttpsRedirection();
+}
 
 app.MapHealthChecks("/health");
 
