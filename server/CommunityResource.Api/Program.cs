@@ -28,7 +28,7 @@ builder.Services.AddCors(options =>
         var allowedOrigins = builder.Configuration
             .GetSection("Cors:AllowedOrigins")
             .Get<string[]>() ?? [];
-
+        Console.WriteLine($"CORS allowed origins: {string.Join(", ", allowedOrigins)}");
         policy
             .WithOrigins(allowedOrigins)
             .AllowAnyHeader()
