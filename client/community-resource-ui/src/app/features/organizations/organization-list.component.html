@@ -7,7 +7,7 @@
         Get to know the community organizations helping neighbors find practical support and services.
       </p>
     </div>
-    <a class="button page-heading__action" routerLink="/organizations/new">Share an organization</a>
+    <a class="button page-heading__action" routerLink="/organizations/new">Add Organization</a>
   </header>
 
   @if (statusMessage) {
@@ -34,8 +34,7 @@
     <section class="empty-state" aria-labelledby="empty-organizations-title">
       <div class="empty-state__mark" aria-hidden="true">+</div>
       <h2 id="empty-organizations-title">No organizations yet</h2>
-      <p>Add an organization to begin building your community directory.</p>
-      <a class="button" routerLink="/organizations/new">Add an organization</a>
+      <p>No organizations have been added yet.</p>
     </section>
   } @else if (!errorMessage) {
     <div class="organization-grid">
