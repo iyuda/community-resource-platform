@@ -20,7 +20,21 @@ builder.Services
     .AddOpenApi()
     .AddSwaggerGen();
 
-builder.Services.AddHealthChecks();     
+builder.Services.AddHealthChecks();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngularUI", policy =>
+    {
+        var allowedOrigins = builder.Configuration
+            .GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? [];
+
+        policy
+            .WithOrigins(allowedOrigins)
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
@@ -51,7 +65,7 @@ if (app.Environment.IsDevelopment() &&
 }
 
 app.UseExceptionHandler();
-
+app.UseCors("AllowAngularUI");
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
