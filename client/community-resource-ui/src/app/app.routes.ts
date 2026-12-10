@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { BenefitsPageComponent } from './features/benefits/benefits-page.component';
 import { OrganizationDetailComponent } from './features/organizations/organization-detail.component';
 import { OrganizationFormComponent } from './features/organizations/organization-form.component';
 import { OrganizationListComponent } from './features/organizations/organization-list.component';
@@ -50,5 +51,11 @@ export const routes: Routes = [
     component: OrganizationListComponent,
     title: 'Organizations | Community Resource Platform'
   },
+  {
+    path: 'benefits',
+    component: BenefitsPageComponent,
+    title: 'Benefits & Assistance | Community Resource Platform'
+  },
   { path: '**', redirectTo: 'resources' }
 ];
+

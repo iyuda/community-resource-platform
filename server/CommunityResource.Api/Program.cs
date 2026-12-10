@@ -5,6 +5,7 @@ using CommunityResource.Application.Features.Organizations.DTOs;
 using CommunityResource.Application.Features.Organizations.Services;
 using CommunityResource.Application.Features.Resources.DTOs;
 using CommunityResource.Application.Features.Resources.Services;
+using CommunityResource.Application.Features.Benefits.Services;
 using CommunityResource.Domain.Enums;
 using CommunityResource.Infrastructure.DependencyInjection;
 using CommunityResource.Infrastructure.Data.Seeding;
@@ -223,6 +224,17 @@ resources.MapDelete("/{id:guid}", async (
             statusCode: StatusCodes.Status404NotFound,
             title: "Resource not found.");
 });
+var benefits = app.MapGroup("/api/benefits")
+    .WithTags("Benefits");
+
+benefits.MapGet("/", async (
+    BenefitService service,
+    CancellationToken cancellationToken) =>
+{
+    var result = await service.GetAllAsync(cancellationToken);
+    return Results.Ok(result);
+});
 app.Run();
 
 public partial class Program;
+

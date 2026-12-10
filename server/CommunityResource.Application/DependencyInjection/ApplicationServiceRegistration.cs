@@ -1,3 +1,4 @@
+using CommunityResource.Application.Features.Benefits.Services;
 using CommunityResource.Application.Features.Organizations.Services;
 using CommunityResource.Application.Features.Organizations.Validators;
 using CommunityResource.Application.Features.Resources.Services;
@@ -13,6 +14,7 @@ public static class ApplicationServiceRegistration
     {
         services.AddScoped<ResourceService>();
         services.AddScoped<OrganizationService>();
+        services.AddScoped<BenefitService>();
 
         services.AddValidatorsFromAssemblyContaining<CreateOrganizationRequestValidator>();
 
