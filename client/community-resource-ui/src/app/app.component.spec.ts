@@ -22,6 +22,6 @@ describe('AppComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand__name')?.textContent?.trim())
       .toBe('Community Resource Platform');
-    expect(compiled.querySelectorAll('nav a').length).toBe(2);
+    expect(compiled.querySelectorAll('nav a').length).toBe(3);
   });
 });
