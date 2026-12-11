@@ -1,0 +1,130 @@
+<section class="page">
+  @if (isLoading) {
+    <div class="feedback" role="status" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p>Loading organization…</p>
+    </div>
+  } @else if (notFound) {
+    <section class="empty-state" aria-labelledby="organization-not-found">
+      <p class="eyebrow">ORGANIZATION UNAVAILABLE</p>
+      <h1 id="organization-not-found">We couldn’t find this organization</h1>
+      <p>{{ errorMessage }}</p>
+      <a class="button" routerLink="/organizations">Back to organizations</a>
+    </section>
+  } @else if (organization) {
+    <a class="back-link" routerLink="/organizations">← Back to organizations</a>
+
+    <header class="detail-heading">
+      <div>
+        <p class="eyebrow">ORGANIZATION PROFILE</p>
+        <div class="detail-heading__title">
+          <h1>{{ organization.name }}</h1>
+          <span
+            class="status-badge"
+            [class.status-badge--active]="organization.isActive"
+            [class.status-badge--inactive]="!organization.isActive"
+          >
+            {{ organization.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        @if (organization.websiteUrl) {
+          <a
+            class="button button--secondary"
+            [href]="organization.websiteUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit website
+          </a>
+        }
+        <a
+          class="button button--secondary"
+          [routerLink]="['/organizations', organization.id, 'edit']"
+        >
+          Edit organization
+        </a>
+        @if (organization.isActive) {
+          <button
+            class="button button--quiet"
+            type="button"
+            [disabled]="isDeactivating"
+            (click)="deactivate()"
+          >
+            {{ isDeactivating ? 'Deactivating…' : 'Deactivate' }}
+          </button>
+        }
+      </div>
+    </header>
+
+    @if (statusMessage) {
+      <p class="status-message" role="status">{{ statusMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="feedback feedback--error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <section class="profile-section" aria-labelledby="organization-description-heading">
+      <h2 id="organization-description-heading">What they do</h2>
+      <p class="description">{{ organization.description }}</p>
+    </section>
+
+    <section class="profile-section" aria-labelledby="organization-information-heading">
+      <h2 id="organization-information-heading">Contact and location</h2>
+      <dl class="information-grid">
+        <div class="information-item">
+          <dt>Organization ID</dt>
+          <dd class="organization-id">{{ organization.id }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>Website</dt>
+          <dd>
+            @if (organization.websiteUrl) {
+              <a [href]="organization.websiteUrl" target="_blank" rel="noopener noreferrer">
+                {{ organization.websiteUrl }}
+              </a>
+            } @else {
+              <span class="not-provided">Not provided</span>
+            }
+          </dd>
+        </div>
+        <div class="information-item">
+          <dt>Phone</dt>
+          <dd>
+            @if (organization.phoneNumber) {
+              <a [href]="'tel:' + organization.phoneNumber">{{ organization.phoneNumber }}</a>
+            } @else {
+              <span class="not-provided">Not provided</span>
+            }
+          </dd>
+        </div>
+        <div class="information-item">
+          <dt>Address</dt>
+          <dd>{{ organization.address || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>City</dt>
+          <dd>{{ organization.city || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>State</dt>
+          <dd>{{ organization.state || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>Postal code</dt>
+          <dd>{{ organization.postalCode || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>Active status</dt>
+          <dd>{{ organization.isActive ? 'Active' : 'Inactive' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>Created</dt>
+          <dd>{{ organization.createdAtUtc | date: 'medium' : 'UTC' }} UTC</dd>
+        </div>
+      </dl>
+    </section>
+  }
+</section>

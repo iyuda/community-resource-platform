@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.page {
+  max-width: 64rem;
+}
+
+.organization-id {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.not-provided {
+  color: var(--color-muted);
+}

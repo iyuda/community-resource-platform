@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.page {
+  max-width: 64rem;
+}
+
+.detail-heading__title h1 {
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+}
+
+.inline-note {
+  margin-left: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,103 @@
+﻿{
+    "entity":  "Resource",
+    "namespace":  "CommunityResource",
+    "key":  {
+                "name":  "Id",
+                "type":  "Guid"
+            },
+    "properties":  [
+                       {
+                           "name":  "Id",
+                           "type":  "Guid",
+                           "nullable":  false,
+                           "generated":  true
+                       },
+                       {
+                           "name":  "Name",
+                           "type":  "string",
+                           "nullable":  false,
+                           "required":  true
+                       },
+                       {
+                           "name":  "Description",
+                           "type":  "string",
+                           "nullable":  false,
+                           "required":  true
+                       },
+                       {
+                           "name":  "Category",
+                           "type":  "CommunityResource.Domain.Enums.ResourceCategory",
+                           "nullable":  false,
+                           "required":  true
+                       },
+                       {
+                           "name":  "OrganizationId",
+                           "type":  "Guid",
+                           "nullable":  false,
+                           "required":  true
+                       },
+                       {
+                           "name":  "Address",
+                           "type":  "string",
+                           "nullable":  true
+                       },
+                       {
+                           "name":  "City",
+                           "type":  "string",
+                           "nullable":  true
+                       },
+                       {
+                           "name":  "State",
+                           "type":  "string",
+                           "nullable":  true
+                       },
+                       {
+                           "name":  "PostalCode",
+                           "type":  "string",
+                           "nullable":  true
+                       },
+                       {
+                           "name":  "PhoneNumber",
+                           "type":  "string",
+                           "nullable":  true
+                       },
+                       {
+                           "name":  "WebsiteUrl",
+                           "type":  "string",
+                           "nullable":  true
+                       },
+                       {
+                           "name":  "IsActive",
+                           "type":  "bool",
+                           "nullable":  false,
+                           "generated":  true
+                       },
+                       {
+                           "name":  "CreatedAtUtc",
+                           "type":  "DateTime",
+                           "nullable":  false,
+                           "generated":  true
+                       }
+                   ],
+    "constructorProperties":  [
+                                  "Name",
+                                  "Description",
+                                  "Category",
+                                  "OrganizationId"
+                              ],
+    "updateProperties":  [
+                             "Name",
+                             "Description",
+                             "Category",
+                             "Address",
+                             "City",
+                             "State",
+                             "PostalCode",
+                             "PhoneNumber",
+                             "WebsiteUrl"
+                         ],
+    "softDelete":  {
+                       "method":  "Deactivate",
+                       "enabled":  true
+                   }
+}

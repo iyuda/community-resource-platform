@@ -1,0 +1,63 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="app-shell">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" routerLink="/resources" aria-label="Community Resource Platform home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <path d="M20 5.5 34 16v14.5a2 2 0 0 1-2 2h-8v-9h-8v9H8a2 2 0 0 1-2-2V16L20 5.5Z" />
+            <path class="brand__mark-detail" d="M17 32.5v-6h6v6" />
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">Community Resource Platform</span>
+          <span class="brand__tagline">Find local support and services across Brooklyn, NY.</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a
+          class="primary-nav__link"
+          routerLink="/resources"
+          routerLinkActive="primary-nav__link--active"
+          ariaCurrentWhenActive="page"
+        >
+          Resources
+        </a>
+        <a
+          class="primary-nav__link"
+          routerLink="/organizations"
+          routerLinkActive="primary-nav__link--active"
+          ariaCurrentWhenActive="page"
+        >
+          Organizations
+        </a>
+        <a
+          class="primary-nav__link"
+          routerLink="/benefits"
+          routerLinkActive="primary-nav__link--active"
+          ariaCurrentWhenActive="page"
+        >
+          Benefits
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content">
+    <router-outlet />
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a class="site-footer__brand" routerLink="/resources">Community Resource Platform</a>
+      <p class="site-footer__description">
+        A community directory for discovering local organizations and services in Brooklyn.
+      </p>
+      <span class="site-footer__location">Brooklyn, New York</span>
+    </div>
+  </footer>
+</div>
+
+

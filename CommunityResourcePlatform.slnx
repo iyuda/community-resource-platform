@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/codegen/" />
+  <Folder Name="/codegen/entities/">
+    <File Path="codegen/entities/Organization.json" />
+  </Folder>
+  <Folder Name="/scripts/">
+    <File Path="New-Feature.ps1" />
+  </Folder>
+  <Folder Name="/server/">
+    <Project Path="server/CommunityResource.Api/CommunityResource.Api.csproj" />
+    <Project Path="server/CommunityResource.Application/CommunityResource.Application.csproj" />
+    <Project Path="server/CommunityResource.Domain/CommunityResource.Domain.csproj" />
+    <Project Path="server/CommunityResource.Infrastructure/CommunityResource.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="tests/CommunityResource.Api.Tests/CommunityResource.Api.Tests.csproj" />
+  <Project Path="tests/CommunityResource.Domain.Tests/CommunityResource.Domain.Tests.csproj" />
+</Solution>

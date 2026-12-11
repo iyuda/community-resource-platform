@@ -1,0 +1,96 @@
+{
+    "entity":  "Organization",
+    "namespace":  "CommunityResource",
+    "key":  {
+                "name":  "Id",
+                "type":  "Guid"
+            },
+    "properties":  [
+                       {
+                           "name":  "Id",
+                           "type":  "Guid",
+                           "nullable":  false,
+                           "generated":  true
+                       },
+                       {
+                           "name":  "Name",
+                           "type":  "string",
+                           "nullable":  false,
+                           "required":  true,
+                           "maxLength":  200
+                       },
+                       {
+                           "name":  "Description",
+                           "type":  "string",
+                           "nullable":  false,
+                           "required":  true,
+                           "maxLength":  2000
+                       },
+                       {
+                           "name":  "WebsiteUrl",
+                           "type":  "string",
+                           "nullable":  true,
+                           "maxLength":  500
+                       },
+                       {
+                           "name":  "PhoneNumber",
+                           "type":  "string",
+                           "nullable":  true,
+                           "maxLength":  30
+                       },
+                       {
+                           "name":  "Address",
+                           "type":  "string",
+                           "nullable":  true,
+                           "maxLength":  300
+                       },
+                       {
+                           "name":  "City",
+                           "type":  "string",
+                           "nullable":  true,
+                           "maxLength":  100
+                       },
+                       {
+                           "name":  "State",
+                           "type":  "string",
+                           "nullable":  true,
+                           "maxLength":  100
+                       },
+                       {
+                           "name":  "PostalCode",
+                           "type":  "string",
+                           "nullable":  true,
+                           "maxLength":  20
+                       },
+                       {
+                           "name":  "IsActive",
+                           "type":  "bool",
+                           "nullable":  false,
+                           "generated":  true
+                       },
+                       {
+                           "name":  "CreatedAtUtc",
+                           "type":  "DateTime",
+                           "nullable":  false,
+                           "generated":  true
+                       }
+                   ],
+    "constructorProperties":  [
+                                  "Name",
+                                  "Description"
+                              ],
+    "updateProperties":  [
+                             "Name",
+                             "Description",
+                             "WebsiteUrl",
+                             "PhoneNumber",
+                             "Address",
+                             "City",
+                             "State",
+                             "PostalCode"
+                         ],
+    "softDelete":  {
+                       "enabled":  true,
+                       "method":  "Deactivate"
+                   }
+}

@@ -1,0 +1,122 @@
+<section class="benefits-page">
+  <header class="page-header">
+    <h1>Benefits & Assistance</h1>
+    <p>Explore benefits and assistance programs available in New York City.</p>
+  </header>
+
+  <div *ngIf="loading" class="status-message">
+    Loading benefits...
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && benefits.length === 0" class="status-message">
+    No benefits programs found.
+  </div>
+
+  <div class="benefits-list" *ngIf="!loading && !error">
+    <article class="benefit-card" *ngFor="let benefit of benefits">
+      <div class="benefit-header">
+        <div>
+          <span class="category">{{ benefit.category }}</span>
+          <h2>{{ benefit.programName }}</h2>
+        </div>
+        <span class="program-type">{{ benefit.pageType }}</span>
+      </div>
+
+      <p *ngIf="benefit.briefExcerpt"
+         class="brief-excerpt"
+         [innerHTML]="benefit.briefExcerpt">
+      </p>
+
+      <details>
+        <summary>View program details</summary>
+
+        <section *ngIf="benefit.description">
+          <h3>About this program</h3>
+          <div [innerHTML]="benefit.description"></div>
+        </section>
+
+        <section *ngIf="benefit.eligibility">
+          <h3>Eligibility</h3>
+          <div [innerHTML]="benefit.eligibility"></div>
+        </section>
+
+        <section *ngIf="benefit.headsUp">
+          <h3>Important information</h3>
+          <div [innerHTML]="benefit.headsUp"></div>
+        </section>
+
+        <section *ngIf="benefit.howToApplySummary">
+          <h3>How to apply</h3>
+          <div [innerHTML]="benefit.howToApplySummary"></div>
+        </section>
+
+        <section *ngIf="benefit.howToApplyOnline">
+          <h3>Apply online</h3>
+          <div [innerHTML]="benefit.howToApplyOnline"></div>
+        </section>
+
+        <a *ngIf="benefit.onlineApplicationUrl"
+           [href]="benefit.onlineApplicationUrl"
+           target="_blank"
+           rel="noopener noreferrer">
+          Start online application
+        </a>
+
+        <section *ngIf="benefit.howToApplyInPerson">
+          <h3>Apply in person</h3>
+          <div [innerHTML]="benefit.howToApplyInPerson"></div>
+        </section>
+
+        <a *ngIf="benefit.officeLocationsUrl"
+           [href]="benefit.officeLocationsUrl"
+           target="_blank"
+           rel="noopener noreferrer">
+          Find office locations
+        </a>
+
+        <section *ngIf="benefit.howToApplyByPhone">
+          <h3>Apply by phone</h3>
+          <div [innerHTML]="benefit.howToApplyByPhone"></div>
+        </section>
+
+        <section *ngIf="benefit.requiredDocuments">
+          <h3>Required documents</h3>
+          <div [innerHTML]="benefit.requiredDocuments"></div>
+        </section>
+
+        <section *ngIf="benefit.governmentAgency">
+          <h3>Government agencies</h3>
+          <p>{{ benefit.governmentAgency }}</p>
+        </section>
+
+        <section *ngIf="benefit.populationServed">
+          <h3>Population served</h3>
+          <p>{{ benefit.populationServed }}</p>
+        </section>
+
+        <section *ngIf="benefit.ageGroup">
+          <h3>Age group</h3>
+          <p>{{ benefit.ageGroup }}</p>
+        </section>
+
+        <section *ngIf="benefit.getHelpOnline">
+          <h3>Get help online</h3>
+          <div [innerHTML]="benefit.getHelpOnline"></div>
+        </section>
+
+        <section *ngIf="benefit.getHelpByPhone">
+          <h3>Get help by phone</h3>
+          <div [innerHTML]="benefit.getHelpByPhone"></div>
+        </section>
+
+        <p *ngIf="benefit.updatedAt" class="updated-date">
+          Last updated: {{ benefit.updatedAt | date:'mediumDate' }}
+        </p>
+      </details>
+    </article>
+  </div>
+</section>

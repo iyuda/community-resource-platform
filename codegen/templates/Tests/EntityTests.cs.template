@@ -1,0 +1,9 @@
+﻿using {{DOMAIN_NAMESPACE}};
+using Xunit;
+
+namespace {{TEST_NAMESPACE}};
+
+public class {{ENTITY}}Tests
+{
+{{TEST_METHODS}}
+}

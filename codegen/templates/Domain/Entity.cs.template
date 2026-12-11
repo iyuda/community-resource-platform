@@ -1,0 +1,16 @@
+﻿namespace {{DOMAIN_NAMESPACE}};
+
+public class {{ENTITY}}
+{
+{{DOMAIN_PROPERTIES}}
+
+    private {{ENTITY}}()
+    {
+    }
+
+{{CONSTRUCTOR}}
+
+{{UPDATE_METHOD}}
+
+{{SOFT_DELETE_METHOD}}
+}

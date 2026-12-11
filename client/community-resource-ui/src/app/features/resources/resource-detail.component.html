@@ -1,0 +1,141 @@
+<section class="page">
+  @if (isLoading) {
+    <div class="feedback" role="status" aria-live="polite">
+      <span class="loading-indicator" aria-hidden="true"></span>
+      <p>Loading resource…</p>
+    </div>
+  } @else if (notFound) {
+    <section class="empty-state" aria-labelledby="resource-not-found">
+      <p class="eyebrow">RESOURCE UNAVAILABLE</p>
+      <h1 id="resource-not-found">We couldn’t find this resource</h1>
+      <p>{{ errorMessage }}</p>
+      <a class="button" routerLink="/resources">Back to resources</a>
+    </section>
+  } @else if (resource) {
+    <a class="back-link" routerLink="/resources">← Back to resource directory</a>
+
+    <header class="detail-heading">
+      <div>
+        <p class="eyebrow">COMMUNITY RESOURCE</p>
+        <div class="detail-heading__title">
+          <h1>{{ resource.name }}</h1>
+          <span class="category-badge">{{ categoryLabel(resource.category) }}</span>
+          <span
+            class="status-badge"
+            [class.status-badge--active]="resource.isActive"
+            [class.status-badge--inactive]="!resource.isActive"
+          >
+            {{ resource.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+        @if (organization) {
+          <p class="detail-heading__organization">
+            Provided by
+            <a [routerLink]="['/organizations', organization.id]">{{ organization.name }}</a>
+            @if (!organization.isActive) {
+              <span class="inline-note">(inactive)</span>
+            }
+          </p>
+        } @else if (organizationError) {
+          <p class="detail-heading__organization detail-heading__organization--muted">
+            Organization information is unavailable.
+          </p>
+        } @else {
+          <p class="detail-heading__organization detail-heading__organization--muted">
+            Loading organization information…
+          </p>
+        }
+      </div>
+
+      <div class="detail-actions">
+        <a
+          class="button button--secondary"
+          [routerLink]="['/resources', resource.id, 'edit']"
+        >
+          Edit resource
+        </a>
+        @if (resource.isActive) {
+          <button
+            class="button button--quiet"
+            type="button"
+            [disabled]="isDeactivating"
+            (click)="deactivate()"
+          >
+            {{ isDeactivating ? 'Deactivating…' : 'Deactivate' }}
+          </button>
+        }
+      </div>
+    </header>
+
+    @if (statusMessage) {
+      <p class="status-message" role="status">{{ statusMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="feedback feedback--error" role="alert">{{ errorMessage }}</p>
+    }
+    @if (organizationError) {
+      <p class="lookup-message" role="status">{{ organizationError }}</p>
+    }
+
+    <section class="profile-section" aria-labelledby="resource-description-heading">
+      <h2 id="resource-description-heading">About this service</h2>
+      <p class="description">{{ resource.description }}</p>
+    </section>
+
+    <section class="profile-section" aria-labelledby="resource-information-heading">
+      <h2 id="resource-information-heading">Location and contact</h2>
+      <dl class="information-grid">
+        <div class="information-item">
+          <dt>Address</dt>
+          <dd>{{ resource.address || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>City</dt>
+          <dd>{{ resource.city || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>State</dt>
+          <dd>{{ resource.state || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>Postal code</dt>
+          <dd>{{ resource.postalCode || 'Not provided' }}</dd>
+        </div>
+        <div class="information-item">
+          <dt>Phone number</dt>
+          <dd>
+            @if (resource.phoneNumber) {
+              <a [href]="'tel:' + resource.phoneNumber">{{ resource.phoneNumber }}</a>
+            } @else {
+              <span>Not provided</span>
+            }
+          </dd>
+        </div>
+        <div class="information-item">
+          <dt>Website</dt>
+          <dd>
+            @if (resource.websiteUrl) {
+              <a [href]="resource.websiteUrl" target="_blank" rel="noopener noreferrer">
+                {{ resource.websiteUrl }}
+              </a>
+            } @else {
+              <span>Not provided</span>
+            }
+          </dd>
+        </div>
+        <div class="information-item">
+          <dt>Active status</dt>
+          <dd>
+            <span
+              class="status-badge"
+              [class.status-badge--active]="resource.isActive"
+              [class.status-badge--inactive]="!resource.isActive"
+            >
+              {{ resource.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  }
+</section>

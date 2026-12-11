@@ -1,0 +1,12 @@
+﻿using {{DTO_NAMESPACE}};
+using {{INTERFACE_NAMESPACE}};
+using {{DOMAIN_NAMESPACE}};
+
+namespace {{SERVICE_NAMESPACE}};
+
+public class {{ENTITY}}Service(I{{ENTITY}}Repository repository)
+{
+{{SERVICE_METHODS}}
+
+{{MAPPING_METHOD}}
+}
